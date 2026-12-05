@@ -1,6 +1,6 @@
 # admin-dashboard
 
-Vercel's [Admin Dashboard](https://vercel.com/templates/next.js/admin-dashboard)
+Vercel's Admin Dashboard
 template ([vercel/nextjs-postgres-nextauth-tailwindcss-template](https://github.com/vercel/nextjs-postgres-nextauth-tailwindcss-template))
 — a products table with search and paging, read through Drizzle, behind
 Auth.js with GitHub sign-in, in shadcn/ui and Tailwind — on **Cloudflare

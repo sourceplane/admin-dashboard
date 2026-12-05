@@ -15,6 +15,7 @@ const DRIZZLE_TWIN: Record<string, string> = {
   "020_row_level_security": "0001_row_level_security.sql",
   "030_seed_products": "0002_seed_products.sql",
   "040_app_secrets": "0003_app_secrets.sql",
+  "050_local_product_images": "0004_local_product_images.sql",
 };
 
 function statements(sql: string): string[] {

@@ -246,7 +246,7 @@ api_up || { echo "FAIL: the Management API stand-in stopped before the lane ran"
 run_job "$scratch/steps-migrate" "$mwork" stage "$scratch/migrate" \
   || { echo "   the stand-in's log:" >&2; tail -20 "$scratch/api.log" >&2; exit 1; }
 applied() { python3 -c "import json,sys;t=open(sys.argv[1]).read();print(' '.join(json.loads(t[t.index('{'):t.rindex('}')+1])['applied']))" "$1"; }
-want="000_control_baseline 010_products 020_row_level_security 030_seed_products 040_app_secrets"
+want="000_control_baseline 010_products 020_row_level_security 030_seed_products 040_app_secrets 050_local_product_images"
 [ "$(applied "$scratch/migrate-Migration Apply.log")" = "$want" ] \
   || { echo "FAIL: the first apply applied '$(applied "$scratch/migrate-Migration Apply.log")', not '$want'" >&2; exit 1; }
 echo "   applied $want"
@@ -257,6 +257,9 @@ echo "   a second apply applied nothing (the ledger holds $(psql "$pgurl" -XAtc 
 table="$(psql "$pgurl" -XAtc "select to_regclass('public.products') is not null, (select relrowsecurity from pg_class where oid = to_regclass('public.products')), pg_get_userbyid((select relowner from pg_class where oid = to_regclass('public.products'))), (select count(*) from products)")"
 [ "$table" = "t|t|postgres|10" ] \
   || { echo "FAIL: after the migrations products should exist, with RLS, owned by postgres, holding the template's ten — got '$table'" >&2; exit 1; }
+photos="$(psql "$pgurl" -XAtc "select count(*) filter (where image_url like '/products/%.webp') || '/' || count(*) from products")"
+[ "$photos" = "10/10" ] \
+  || { echo "FAIL: after the migrations every seeded product should show the app's own photo (public/products/) — got $photos" >&2; exit 1; }
 key="$(psql "$pgurl" -XAtc "select count(*) || ' ' || coalesce(max(length(value)), 0) || ' ' || bool_and(value ~ '^[0-9a-f]{64}$') from app_private.secrets where name = 'auth_secret'")"
 [ "$key" = "1 64 true" ] || [ "$key" = "1 64 t" ] \
   || { echo "FAIL: after the migrations app_private.secrets should hold one 64-hex auth_secret — got '$key'" >&2; exit 1; }
@@ -458,7 +461,7 @@ if s != 200 or json.loads(body) != {"ok": True, "database": "reachable", "schema
 
 # ── the static assets and the not-found page ─────────────────────────────
 for path, kind in (("/placeholder-user.jpg", "image/jpeg"), ("/placeholder.svg", "image/svg+xml"),
-                   ("/favicon.ico", "image/")):
+                   ("/favicon.ico", "image/"), ("/products/tv.webp", "image/webp")):
     s, h, body = req(path)
     if s != 200 or not h.get("content-type", "").startswith(kind) or not body:
         bad(f"{path} answered {s} {h.get('content-type')}")
