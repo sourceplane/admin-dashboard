@@ -53,5 +53,14 @@ export const manifest: MigrationManifest = {
       description:
         "app_private.secrets, and the session key a fresh environment starts with (apps/web/lib/auth-secret.ts); lib/migrations/0003_app_secrets.sql is the same SQL for drizzle-kit",
     },
+    {
+      id: "050_local_product_images",
+      context: "app",
+      path: "050_local_product_images/up.sql",
+      checksum:
+        "793d5b17217f0924fc6be055e0878b785acd12e40d1ad347c78febc5d96c6a9a",
+      description:
+        "The ten seeded products point at the photos the app serves (apps/web/public/products/), not the template's image store; lib/migrations/0004_local_product_images.sql is the same SQL for drizzle-kit",
+    },
   ],
 };

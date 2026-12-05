@@ -1,7 +1,7 @@
 # @app/web — the admin dashboard on Cloudflare Workers
 
-Vercel's [Admin Dashboard](https://vercel.com/templates/next.js/admin-dashboard)
-template, https://github.com/vercel/nextjs-postgres-nextauth-tailwindcss-template ([demo](https://next-admin-dash.vercel.app/)):
+Vercel's Admin Dashboard template,
+https://github.com/vercel/nextjs-postgres-nextauth-tailwindcss-template:
 a products table with search and paging read through
 [Drizzle](https://github.com/drizzle-team/drizzle-orm), a customers page,
 and [Auth.js](https://authjs.dev) with GitHub sign-in, in shadcn/ui and

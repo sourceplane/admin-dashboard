@@ -11,6 +11,7 @@ is never edited: a change is a new, later migration.
 - `020_row_level_security`
 - `030_seed_products`
 - `040_app_secrets`
+- `050_local_product_images`
 
 ## Resolved at run time (names only)
 

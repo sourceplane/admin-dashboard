@@ -11,18 +11,13 @@ initOpenNextCloudflareForDev()
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    // The Workers runtime has no image optimiser: the product photos and the
-    // GitHub avatar load from where they are hosted, as the template lists.
+    // The Workers runtime has no image optimiser: the product photos are the
+    // app's own (public/products/) and the GitHub avatar loads from GitHub.
     unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'avatars.githubusercontent.com',
-        search: ''
-      },
-      {
-        protocol: 'https',
-        hostname: '*.public.blob.vercel-storage.com',
         search: ''
       }
     ]

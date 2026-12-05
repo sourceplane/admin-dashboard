@@ -29,6 +29,13 @@
       "when": 1793170190027,
       "tag": "0003_app_secrets",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793170190627,
+      "tag": "0004_local_product_images",
+      "breakpoints": true
     }
   ]
 }
